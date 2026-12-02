@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading…</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    background: #0d1117;
+    color: #c9d1d9;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .loader { text-align: center; width: min(320px, 80vw); }
+  .spinner {
+    width: 64px; height: 64px;
+    margin: 0 auto 24px;
+    border: 5px solid #21262d;
+    border-top-color: #58a6ff;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .label::after {
+    content: "";
+    animation: dots 1.4s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0%   { content: ""; }
+    25%  { content: "."; }
+    50%  { content: ".."; }
+    75%  { content: "..."; }
+    100% { content: ""; }
+  }
+  .bar {
+    margin-top: 18px;
+    height: 6px;
+    border-radius: 999px;
+    background: #21262d;
+    overflow: hidden;
+  }
+  .fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1f6feb, #58a6ff);
+    transition: width 0.35s ease-out;
+  }
+  .pct {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #8b949e;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
+</head>
+<body>
+
+  <div class="loader">
+    <div class="spinner"></div>
+    <div class="label">Loading</div>
+    <div class="bar"><div class="fill"></div></div>
+    <div class="pct">0%</div>
+  </div>
+
+  <!-- The request that never finishes. Keeps window.onload pending forever. -->
+  <iframe src="/forever" hidden aria-hidden="true"></iframe>
+
+  <script>
+    // Decorative progress bar: creeps up, resets before 100% — forever.
+    const fill = document.querySelector('.fill');
+    const pct  = document.querySelector('.pct');
+    let progress = 0;
+    setInterval(() => {
+      progress += Math.random() * 6;
+      if (progress > 97) progress = Math.random() * 25;
+      fill.style.width = progress.toFixed(1) + '%';
+      pct.textContent  = Math.floor(progress) + '%';
+    }, 400);
+  </script>
+
+</body>
+</html>
